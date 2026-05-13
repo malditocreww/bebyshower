@@ -1,0 +1,34 @@
+════════════════════════════════════════════
+  SERVIDOR BEBÉ — RAILWAY SETUP
+════════════════════════════════════════════
+
+PASO 1 — SUBIR A RAILWAY:
+  1. Entrá a https://railway.app → Login con GitHub
+  2. "New Project" → "Deploy from GitHub repo"
+     O bien: "New Project" → "Empty project" → arrastrá esta carpeta
+  3. Railway detecta Node.js y despliega solo
+  4. En Settings → Networking → "Generate Domain"
+  5. Tu URL queda tipo: https://bebe-server.up.railway.app
+
+PASO 2 — CONFIGURAR WEBHOOK DE TELEGRAM:
+  Reemplazá TU_TOKEN y TU_URL y abrí esta URL en el navegador:
+
+  https://api.telegram.org/botTU_TOKEN/setWebhook?url=TU_URL/telegram
+
+  Ejemplo:
+  https://api.telegram.org/bot7123:AAFxxx/setWebhook?url=https://bebe-server.up.railway.app/telegram
+
+  Deberías ver: {"ok":true,"description":"Webhook was set"}
+
+PASO 3 — PONER LA URL EN LA APP:
+  En la app (Netlify), en la pantalla de configuración
+  pegá la URL del servidor: https://bebe-server.up.railway.app
+
+PASO 4 — USAR:
+  - Cualquier persona que le mande un mensaje al bot
+    (@bebe_babyshower_bot) → la bebé lo dice en voz alta
+  - También podés usar el endpoint manual:
+    POST https://TU_URL/send
+    { "text": "Gracias abuelos!", "from": "Mamá" }
+
+════════════════════════════════════════════
